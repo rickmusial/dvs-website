@@ -386,12 +386,15 @@
     "id": "old-system-still-there-thursday",
     "date": "2026-12-03",
     "visibility": "PUBLIC",
-    "status": "ready",
+    "status": "posted",
     "text": "Most business cases describe the new system in detail. In my experience, very few say what happens to the old one.\n\nThe benefits in the case come from people using the new system. Often, they also depend on people no longer using the old one.\n\nMost of those assumptions are written as facts. The switch-off usually isn't written at all.\n\nThere may be good reasons to run both systems for a period. But that period needs to be planned, costed and have a defined end.\n\nUnless someone has both the authority and the responsibility to make those changes, people drift back to what they know.\n\nSwitching the old way off is a decision. Someone has to make it, and the business case is the place to write down who.\n\nIf nobody's name is next to the switch-off, the old way of working wins by default.",
     "firstComment": "Is the switch-off in the schedule, with a date and a name beside it?\n\nThe full article: https://www.linkedin.com/pulse/old-system-still-day-one-rick-musial-946pc/",
     "draftedBy": "Agent cut (S319 15:1x) built only from sentences in Rick's published part 6 'The old system is still there on day one'; first comment = the article's own question + 'The full article:' link",
     "note": "Thursday post pointing at the latest Article (Rick S312 13:22). D drive story left out (told in the 26 Nov pointer). Approved by Rick 23:06 2 Dec ('I  approve the draft.'). date is the Sydney date: fires at the 08:30 AEDT run on Thu 3 Dec.",
     "sightedBy": "Rick Musial",
-    "sightedAt": "2026-12-02T23:06+11:00"
+    "sightedAt": "2026-12-02T23:06+11:00",
+    "urn": "urn:li:share:7533936415907184641",
+    "postedAt": "2026-12-02T16:53:36.195Z",
+    "commentUrn": "7533936418352713728"
   }
 ]
