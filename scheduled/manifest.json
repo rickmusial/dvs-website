@@ -10,6 +10,16 @@
       "description": "Business cases list the approvals. Few say who holds the limit where the normal process doesn't reach, or who answers for what gets signed there.",
       "linkedinTeaser": "",
       "featured": true
+    },
+    {
+      "slug": "before-the-money-is-approved",
+      "publishDate": "2026-12-07",
+      "category": "The Reviewer’s Problem",
+      "readTime": "3 min read",
+      "title": "Before the money is approved",
+      "description": "Seven assumptions business cases make about what happens after approval, and the questions a reviewer can put to each before the money is approved.",
+      "linkedinTeaser": "",
+      "featured": true
     }
   ]
 }
