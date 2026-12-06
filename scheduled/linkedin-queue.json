@@ -396,5 +396,49 @@
     "urn": "urn:li:share:7533936415907184641",
     "postedAt": "2026-12-02T16:53:36.195Z",
     "commentUrn": "7533936418352713728"
+  },
+  {
+    "id": "rollout-gets-the-blame-pointer",
+    "date": "2026-12-08",
+    "visibility": "PUBLIC",
+    "status": "held",
+    "text": "When a project doesn't deliver what it promised and someone reviews it, the review usually looks at the rollout. The training was rushed, the users weren't brought along, go-live slipped a month.\n\nThose findings are often true. They're also the easy place to look. The rollout is recent, and everyone remembers it.\n\nThe business case was approved a year or two earlier. By the time anyone asks where the value went, it's in a folder nobody has opened since the board meeting.\n\nFor part of my career I was the project manager brought in after a project had gone wrong. The people on those projects were rarely the problem. Most of them were working hard to deliver exactly what they'd been asked for.\n\nWhen I went back to the case, I often found an assumption nobody had tested, usually about people who hadn't been asked. The case had made their decision for them.\n\nIn 2005 the UK's Office of Government Commerce put one of its checks plainly: \"Does the business case take account of the views of all stakeholders including users?\" It's a yes-or-no question. The honest answer is worth knowing before the money is approved.\n\nIf you review business cases, you're one of the last people who can challenge one of those sentences while it's still cheap. After approval it's in the budget, and then it's the project's problem.\n\nThe missing value is usually there, approved, long before anyone went looking for it.",
+    "firstComment": "The full field guide is free: https://digitalventurestudio.com/the-no",
+    "draftedBy": "Queue Writer (evening retry, S224 rules), 6 Dec 2026",
+    "sourcePost": "blog/the-rollout-gets-the-blame.html (published 2026-11-27)",
+    "note": "DRAFT for Rick, not sighted. Queue Writer evening retry S224 rules, 6 Dec 2026 (08:00 run did not land; queue held 0 ready). Compressed from his own published sentences only, no new argument. No dashes used anywhere. Does not end on a rhetorical question. Book link in firstComment per S224 rule 2. Series part 1. OGC 2005 quote reproduced exactly from his post."
+  },
+  {
+    "id": "nothing-left-to-harvest",
+    "date": "2026-12-11",
+    "visibility": "PUBLIC",
+    "status": "held",
+    "text": "For most of my career, every business case that crossed my desk carried its five-year benefit numbers. Approval was the moment everyone celebrated. Whether anyone collected those benefits came years later, and by then the project team had usually moved on.\n\nPortfolio management changed that. Looking across projects as a portfolio forced a different question: whether the organisation ever received the benefits we had used to justify it.\n\nWe called that benefits harvesting. By the time I was helping write our portfolio management standards, identifying, owning and tracking those benefits was required.\n\nIt was also the step most often skipped.\n\nIn July 2026, the Australian National Audit Office reported on DFAT's program to strengthen security at Australia's overseas missions. Its conclusion was that the expected benefits had been partly realised. There was no clear baseline to measure them against: metrics and targets had changed throughout the life of the program.\n\nWhat caught my attention was the language. In its December 2023 program closure report, DFAT said that benefits would be \"harvested long after the program's closure\".\n\nThat was the term we used. And it describes the problem rather well.\n\nYou can close the project, disband the team and declare the capability delivered. But if nobody remains with the authority to change how the organisation works, there may be nothing left to harvest.",
+    "firstComment": "The full field guide is free: https://digitalventurestudio.com/the-no",
+    "draftedBy": "Queue Writer (evening retry, S224 rules), 6 Dec 2026",
+    "sourcePost": "blog/the-benefit-was-never-in-the-project.html (published 2026-10-05)",
+    "note": "DRAFT for Rick, not sighted. Queue Writer evening retry S224 rules, 6 Dec 2026 (08:00 run did not land; queue held 0 ready). Compressed from his own published sentences only, no new argument. No dashes used anywhere. Does not end on a rhetorical question. Book link in firstComment per S224 rule 2. Series part 3. Built on the ANAO/DFAT harvesting material, NOT the 'nobody's name' line, because the 3 Dec post already spent that shape."
+  },
+  {
+    "id": "board-reading-for-the-organisation",
+    "date": "2026-12-14",
+    "visibility": "PUBLIC",
+    "status": "held",
+    "text": "For most of my corporate career I sat somewhere in the chain a business case travels through.\n\nA project manager writes it. The general manager gives it a go. The CEO gives it a go. Then it reaches the board, and the chair says no.\n\nThe people further down usually take that as politics. It rarely is.\n\nEveryone before the board read the case for the project. The board read it for the organisation.\n\nYour manager asks: will this work, and is it worth doing?\n\nThe board asks different questions. What else could this money do? What happens to us if it goes wrong halfway? Does this fit where we said we were going, or is it a good idea that pulls us somewhere else?\n\nA case can answer the first set perfectly and never touch the second. Nobody lower down was wrong. They were reading for a different risk.\n\nOne I remember had cleared the general manager and the CEO. At the board, the questions were the overhead it would put on the whole organisation, and whether we had the maturity to deliver it. Nobody further down had been asked to think about that.\n\nThe board's no answers a question nobody else in the chain was asked to answer.",
+    "firstComment": "The full field guide is free: https://digitalventurestudio.com/the-no",
+    "draftedBy": "Queue Writer (evening retry, S224 rules), 6 Dec 2026",
+    "sourcePost": "blog/the-board-is-reading-a-different-case.html (published 2026-10-02)",
+    "note": "DRAFT for Rick, not sighted. Queue Writer evening retry S224 rules, 6 Dec 2026 (08:00 run did not land; queue held 0 ready). Compressed from his own published sentences only, no new argument. No dashes used anywhere. Does not end on a rhetorical question. Book link in firstComment per S224 rule 2. Series part 4. Document management system left unnamed: it carried the 26 Nov and (in part) 3 Dec posts already."
+  },
+  {
+    "id": "who-held-the-limit-raaf",
+    "date": "2026-12-17",
+    "visibility": "PUBLIC",
+    "status": "held",
+    "text": "In the early 1980s I worked in supply at the RAAF's Aircraft Research and Development Unit, on the F-111 flight-test programme.\n\nThe engineers needed things that weren't in any catalogue. I used the normal supply system where it met their needs. Where it didn't, I went outside it to get the items, within the limits of my authority.\n\nI had delegated purchasing limits. Above them sat the Wing Commander's authority, and above that the CO's. If something was above my limit, I sought approval from the appropriate approving authority.\n\nNobody checked what I was doing. Plenty went wrong with supply. Nothing went wrong with authority.\n\nInside the supply system, all the authority sat with the system. I just used it. Outside it, the authority came from within the unit, and mine went only as far as my delegated limit. What kept each purchase inside my authority was that I knew where that limit was, and kept to it.\n\nA lot of work runs around the normal process, because the normal process is too slow or wasn't built for the job. Some of the most important work gets done there.\n\nThe question of who holds the limit now applies to software. A business case may promise that an AI agent will raise orders or approve payments without waiting for a person. The agent may be doing work that previously required a person to exercise delegated authority.\n\nGood governance depends on two things: the controls in place, and the integrity of the people working where the controls don't reach. A business case can show you the first. For the second, it can only give you signs.",
+    "firstComment": "The full field guide is free: https://digitalventurestudio.com/the-no",
+    "draftedBy": "Queue Writer (evening retry, S224 rules), 6 Dec 2026",
+    "sourcePost": "blog/answerable-for-what-gets-signed.html (published 2026-12-04)",
+    "note": "DRAFT for Rick, not sighted. Queue Writer evening retry S224 rules, 6 Dec 2026 (08:00 run did not land; queue held 0 ready). Compressed from his own published sentences only, no new argument. No dashes used anywhere. Does not end on a rhetorical question. Book link in firstComment per S224 rule 2. Series part 7. Found humour touch, his own line, not the agent's: 'Plenty went wrong with supply. Nothing went wrong with authority.'"
   }
 ]
