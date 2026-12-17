@@ -74,6 +74,7 @@
 - [Answerable for what gets signed](https://digitalventurestudio.com/blog/answerable-for-what-gets-signed): Business cases list the approvals. Few say who holds the limit where the normal process doesn't reach, or who answers for what gets signed there.
 - [Before the money is approved](https://digitalventurestudio.com/blog/before-the-money-is-approved): Seven questions to ask before approving a business case, examining what the case assumes will happen after approval and how a reviewer can test those assumptions.
 - [A sound case can still meet bad luck](https://digitalventurestudio.com/blog/a-sound-case-can-still-meet-bad-luck): Why a review that judges a business case by its result rewards luck, and what a fair review reads instead: the reasoning at the time, then what happened.
+- [A reason to come off the shelf](https://digitalventurestudio.com/blog/a-reason-to-come-off-the-shelf): A business case gets its closest reading at approval, then goes on the shelf. Four things to write into the approval so it comes back, and someone can still say no.
 
 ## Products
 
