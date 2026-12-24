@@ -26,19 +26,92 @@
 // fail silently again. The daily linkedin-post-analytics-daily task remains the
 // independent +24h on-destination cross-check.
 
+import fs from 'node:fs';
+import path from 'node:path';
+
 const API = 'https://api.linkedin.com/v2/ugcPosts';
+const ASSETS_API = 'https://api.linkedin.com/v2/assets?action=registerUpload';
 const COMMENTS_API = (shareUrn) =>
   `https://api.linkedin.com/v2/socialActions/${encodeURIComponent(shareUrn)}/comments`;
 
+// ── Picture support (S341, 24 Dec 2026) ──────────────────────────────────────
+// Method: LinkedIn "Share on LinkedIn" docs, image share (register → upload →
+// ugcPosts with shareMediaCategory IMAGE). Same w_member_social scope as text.
+// The picture is checked and uploaded BEFORE the share is created, so any error
+// here means nothing has gone out. LinkedIn does not let you add a picture to a
+// live post, so a picture failure stops the post; it never falls back to text only.
+//   err.code 'IMAGE_FILE'   = the file or its description is wrong. Needs a person.
+//   err.code 'IMAGE_UPLOAD' = LinkedIn or the network failed. Safe to try again.
+const IMAGE_MAX_BYTES = 8 * 1024 * 1024; // our own limit; LinkedIn documents pixels, not bytes
+
+function imageError(code, message) {
+  return Object.assign(new Error(message), { code });
+}
+
+/** Read and check a picture. Returns its bytes. Throws IMAGE_FILE. */
+export function loadImage(image, imageAlt) {
+  const root = path.resolve('.');
+  const file = path.resolve(image);
+  if (!file.startsWith(root + path.sep)) throw imageError('IMAGE_FILE', `Picture path is outside the repo: ${image}`);
+  if (!fs.existsSync(file)) throw imageError('IMAGE_FILE', `Picture not found: ${image}`);
+  if (!imageAlt || !imageAlt.trim()) throw imageError('IMAGE_FILE', `Picture ${image} has no imageAlt description.`);
+  const bytes = fs.readFileSync(file);
+  if (bytes.length > IMAGE_MAX_BYTES) throw imageError('IMAGE_FILE', `Picture is ${bytes.length} bytes; limit ${IMAGE_MAX_BYTES}.`);
+  const png = bytes.subarray(0, 4).equals(Buffer.from([0x89, 0x50, 0x4e, 0x47]));
+  const jpg = bytes.subarray(0, 3).equals(Buffer.from([0xff, 0xd8, 0xff]));
+  if (!png && !jpg) throw imageError('IMAGE_FILE', `Picture ${image} is not a PNG or JPG.`);
+  return bytes;
+}
+
+/** Register and upload picture bytes. Returns the asset URN. Throws IMAGE_UPLOAD. */
+async function uploadImage({ bytes, author, token }) {
+  try {
+    const reg = await fetch(ASSETS_API, {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${token}`,
+        'Content-Type': 'application/json',
+        'X-Restli-Protocol-Version': '2.0.0',
+      },
+      body: JSON.stringify({
+        registerUploadRequest: {
+          recipes: ['urn:li:digitalmediaRecipe:feedshare-image'],
+          owner: author,
+          serviceRelationships: [
+            { relationshipType: 'OWNER', identifier: 'urn:li:userGeneratedContent' },
+          ],
+        },
+      }),
+    });
+    const raw = await reg.text();
+    if (!reg.ok) throw new Error(`register: HTTP ${reg.status} — ${raw.slice(0, 300)}`);
+    const value = JSON.parse(raw).value;
+    const uploadUrl = value?.uploadMechanism?.['com.linkedin.digitalmedia.uploading.MediaUploadHttpRequest']?.uploadUrl;
+    if (!uploadUrl || !value.asset) throw new Error('register: no uploadUrl or asset returned');
+    const put = await fetch(uploadUrl, {
+      method: 'PUT',
+      headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/octet-stream' },
+      body: bytes,
+    });
+    if (!put.ok) throw new Error(`upload: HTTP ${put.status} — ${(await put.text()).slice(0, 300)}`);
+    console.log(`picture uploaded: ${value.asset}`);
+    return value.asset;
+  } catch (e) {
+    throw imageError('IMAGE_UPLOAD', `Picture upload failed, nothing was posted — ${e.message}`);
+  }
+}
+
 /**
- * Post one text update, optionally with a first comment.
+ * Post one update, optionally with a picture and a first comment.
  * Returns { urn, commentUrn, commentError }. Throws only on SHARE failure.
  * @param {object} o
  * @param {string} o.text the (pre-approved) post body
  * @param {string} [o.visibility] 'PUBLIC' (default) | 'CONNECTIONS'
+ * @param {string} [o.image] optional repo-relative path to a PNG or JPG
+ * @param {string} [o.imageAlt] description of the picture (required with image)
  * @param {string} [o.firstComment] optional pre-approved first-comment text (e.g. the link/CTA)
  */
-export async function postToLinkedIn({ text, visibility = 'PUBLIC', firstComment = '' }) {
+export async function postToLinkedIn({ text, visibility = 'PUBLIC', firstComment = '', image = '', imageAlt = '' }) {
   const token = process.env.LINKEDIN_TOKEN;
   const author = process.env.LINKEDIN_AUTHOR_URN;
 
@@ -49,13 +122,16 @@ export async function postToLinkedIn({ text, visibility = 'PUBLIC', firstComment
   if (!text || !text.trim()) throw new Error('Refusing to post empty text.');
   if (text.length > 3000) throw new Error(`Text is ${text.length} chars; LinkedIn limit is 3000.`);
 
+  const asset = image ? await uploadImage({ bytes: loadImage(image, imageAlt), author, token }) : null;
+
   const body = {
     author,
     lifecycleState: 'PUBLISHED',
     specificContent: {
       'com.linkedin.ugc.ShareContent': {
         shareCommentary: { text },
-        shareMediaCategory: 'NONE',
+        shareMediaCategory: asset ? 'IMAGE' : 'NONE',
+        ...(asset ? { media: [{ status: 'READY', media: asset, description: { text: imageAlt } }] } : {}),
       },
     },
     visibility: { 'com.linkedin.ugc.MemberNetworkVisibility': visibility },

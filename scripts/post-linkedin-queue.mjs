@@ -15,7 +15,12 @@
 //                                      //   (e.g. the blog/Touchstone link). Posted as a
 //                                      //   comment on the share after it goes live. Omit
 //                                      //   for pure text-only cuts (the best-reaching format).
+//     "image": "scheduled/images/x.png", // OPTIONAL (S341): PNG or JPG, path from the repo root
+//     "imageAlt": "..."                // required with image: what the picture shows
 //   }
+// PICTURE FAILURES (S341): the picture is uploaded before the share exists. If the
+// upload fails, nothing went out, so the entry stays "ready" and the next run tries
+// again. If the FILE is wrong, the entry becomes "failed" and needs a person.
 // Only entries with status "ready" AND date <= today (AEST) are posted. After a
 // successful post the entry becomes { status:"posted", urn, postedAt } (+ commentUrn
 // if a first comment was posted). A SHARE failure becomes { status:"failed", lastError }
@@ -85,6 +90,16 @@ if (freshlyMinted) {
 
 const due = entries.filter(e => e && e.status === 'ready' && typeof e.date === 'string' && e.date <= today);
 
+// ── Not before 07:30 Sydney (S341) ───────────────────────────────────────────
+// GitHub starts scheduled runs hours late, so the workflow now fires hourly from
+// early morning. This stops a punctual run posting at 5am. A manual run ignores it.
+const NOT_BEFORE = process.env.LINKEDIN_NOT_BEFORE || '07:30';
+const sydneyTime = new Intl.DateTimeFormat('en-GB', { timeZone: 'Australia/Sydney', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(new Date());
+if (process.env.GITHUB_EVENT_NAME === 'schedule' && due.length > 0 && sydneyTime < NOT_BEFORE) {
+  console.log(`${due.length} post(s) due, but it is ${sydneyTime} in Sydney and nothing posts before ${NOT_BEFORE}. A later run will publish.`);
+  process.exit(0);
+}
+
 // ── Foolproof runway alarm (added S178) ──────────────────────────────────────
 // The one failure mode the poster couldn't see was an EMPTY queue: with nothing
 // "ready", it exited 0 (clean no-op) and a silent gap only showed up on LinkedIn
@@ -113,6 +128,12 @@ function stepSummary(md) {
 
 function runwayGuard(readyCount, context, publishedCount = 0) {
   if (readyCount > LOW_RUNWAY) return;
+  // S341: the workflow runs several times a day; only its last run raises this alarm,
+  // so an empty queue sends one email a day and a successful post never looks failed.
+  if (process.env.LINKEDIN_RUNWAY_ALARM === 'false') {
+    console.log(`Queue is low (${readyCount} ready). The last run of the day raises the alarm.`);
+    return;
+  }
 
   // The single most important line: did anything actually go out this run?
   const outcome = publishedCount > 0
@@ -154,6 +175,8 @@ for (const e of due) {
       text: e.text,
       visibility: (e.visibility || 'PUBLIC').toUpperCase(),
       firstComment: e.firstComment || '',
+      image: e.image || '',
+      imageAlt: e.imageAlt || '',
     });
     e.status = 'posted';
     e.urn = urn;
@@ -173,7 +196,8 @@ for (const e of due) {
     }
   } catch (err) {
     failures++;
-    e.status = 'failed';
+    // IMAGE_UPLOAD happens before the share exists, so retrying cannot double-post.
+    e.status = err.code === 'IMAGE_UPLOAD' ? 'ready' : 'failed';
     e.lastError = err.message;
     console.error(`FAILED [${e.id}]: ${err.message}`);
     summary.push(`- ❌ \`${e.id}\` — ${err.message}`);
@@ -196,7 +220,7 @@ if (failures > 0 || commentFailures > 0) {
   // exit 1 = INCIDENT. Reserved for a post that did not land. Never used for an empty queue.
   console.log(`::error title=LinkedIn post FAILED::⛔ INCIDENT — ${failures} share(s) and ${commentFailures} comment(s) failed to publish.`);
   if (failures > 0) {
-    console.error(`⛔ INCIDENT: ${failures} SHARE(s) FAILED — re-arm by setting status back to "ready" after fixing.`);
+    console.error(`⛔ INCIDENT: ${failures} SHARE(s) FAILED — fix, then set status back to "ready". A picture UPLOAD failure is still "ready" and retries by itself.`);
   }
   if (commentFailures > 0) {
     console.error(`⛔ INCIDENT: ${commentFailures} first comment(s) FAILED — the shares are LIVE (do NOT re-post); add those comments manually.`);

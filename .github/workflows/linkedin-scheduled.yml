@@ -1,21 +1,24 @@
 name: Post to LinkedIn (scheduled queue)
 
-# The "I never have to remember" poster. Once a day it publishes any PRE-APPROVED
+# The "I never have to remember" poster. Every morning it publishes any PRE-APPROVED
 # post in scheduled/linkedin-queue.json whose date is due, self-verifies, commits
 # the updated queue, and FAILS LOUDLY (GitHub emails Rick) if anything didn't land.
 # Spec: DVS-LPS-2026-001 v2.0 §5. Authorship stays human — this only ships queued,
 # already-approved text (MIF-067).
 #
-# GitHub Actions cron is UTC and has no DST. Canberra is AEDT (UTC+11) from the
-# first Sunday in October to the first Sunday in April, AEST (UTC+10) otherwise.
-#   NOW (AEDT, set S263 6 Oct 2026):  30 21 * * *  (UTC)  =  08:30 AEDT daily
-#   FROM Sun 5 Apr 2027 (AEST):       change back to '30 22 * * *'
-# An entry only posts on/after its `date`, so a daily check is safe: most days
-# nothing is due and the run is a no-op.
+# HOURLY, 18:15–23:15 UTC (S341, 24 Dec 2026, Rick: "yes"). GitHub starts scheduled
+# runs late: the 24 Dec 08:30 run began at 12:36 AEDT. Six early runs give one a good
+# chance of landing near 08:30. The script posts nothing before 07:30 Sydney time and
+# each post goes out once, so the other runs do nothing.
+#   AEDT: 05:15–10:15.  AEST: 04:15–09:15.  No daylight-saving edit is needed.
+# DOUBLE-POST GUARD: checkout uses `ref: main`, the CURRENT queue. The default is the
+# commit from when the run was scheduled, so a run that waited behind another would
+# still see the post as unsent. The status push also retries.
 
 on:
   schedule:
-    - cron: '30 21 * * *'    # 21:30 UTC = 08:30 AEDT, every day (revert to 22 on 5 Apr 2027)
+    - cron: '15 18-22 * * *'
+    - cron: '15 23 * * *'    # last run of the day: the only one that raises the low-queue alarm
   workflow_dispatch: {}        # manual trigger — for testing / catch-up
 
 permissions:
@@ -30,6 +33,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
@@ -56,6 +61,7 @@ jobs:
           # LINKEDIN_TOKEN intentionally NOT declared here — it arrives from the mint
           # step via GITHUB_ENV. Do not re-add it. See DVS-SHC-2026-001.
           LINKEDIN_AUTHOR_URN: ${{ secrets.LINKEDIN_AUTHOR_URN }}
+          LINKEDIN_RUNWAY_ALARM: ${{ github.event_name != 'schedule' || github.event.schedule == '15 23 * * *' }}
           LINKEDIN_LOW_RUNWAY: '1'   # S201: recalibrated for the 4/week cadence (2 cuts/week, S200) — alarm only when the queue is down to its last ready cut
         run: node scripts/post-linkedin-queue.mjs
 
@@ -67,7 +73,13 @@ jobs:
             git config user.email "bot@digitalventurestudio.com"
             git add scheduled/linkedin-queue.json
             git commit -m "linkedin queue: update post status [skip ci]"
-            git push
+            for i in 1 2 3; do
+              git push && exit 0
+              git pull --rebase origin main || git rebase --abort || true
+              sleep 5
+            done
+            echo "::error::Post status was NOT saved. Set the entry to posted by hand before the next run, or it may post twice."
+            exit 1
           else
             echo "Queue unchanged."
           fi
