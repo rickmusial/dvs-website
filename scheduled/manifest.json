@@ -20,6 +20,26 @@
       "description": "A recovered project is often reported against its new plan, and a steady one against its original case. Show both columns before you compare them.",
       "linkedinTeaser": "",
       "featured": true
+    },
+    {
+      "slug": "it-was-hers",
+      "publishDate": "2027-01-11",
+      "category": "The Reviewer’s Problem",
+      "readTime": "2 min read",
+      "title": "It was hers",
+      "description": "A friend’s eulogy, and why a business case belongs to the person who was listened to. You can delegate the writing. You can’t delegate the thinking.",
+      "linkedinTeaser": "",
+      "featured": true
+    },
+    {
+      "slug": "can-you-judge-a-case-you-helped-to-write",
+      "publishDate": "2027-01-15",
+      "category": "The Reviewer’s Problem",
+      "readTime": "2 min read",
+      "title": "Can you judge a case you helped to write?",
+      "description": "The person who helped write a business case knows its assumptions best, and may want it approved. Keep them in the review, but don’t let them be the review.",
+      "linkedinTeaser": "",
+      "featured": true
     }
   ]
 }
