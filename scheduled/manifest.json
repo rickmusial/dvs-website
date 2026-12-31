@@ -10,6 +10,16 @@
       "description": "A cost threshold can miss what happens when a project fails. Why approvals, and the changes that follow, should also ask about consequence.",
       "linkedinTeaser": "",
       "featured": true
+    },
+    {
+      "slug": "the-re-plan-resets-the-scoreboard",
+      "publishDate": "2027-01-08",
+      "category": "The Reviewer’s Problem",
+      "readTime": "3 min read",
+      "title": "The re-plan resets the scoreboard",
+      "description": "A recovered project is often reported against its new plan, and a steady one against its original case. Show both columns before you compare them.",
+      "linkedinTeaser": "",
+      "featured": true
     }
   ]
 }
